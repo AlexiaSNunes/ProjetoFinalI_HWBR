@@ -9,39 +9,84 @@
 <body>
     <header><!--cabecalho-->
         <h1>Como está o céu hoje?</h1>
-        <div><!--container-->
-            <input type="text" id="ibusca" placeholder="Buscar um local...">
+        <div id="busca"><!--container-->
+            <input type="text" id="txtbusca" placeholder="Buscar um local...">
             <button id="btnbusca">Buscar</button>
         </div>
     </header>
 
-
     <main><!--painel-->
-        <section><!--tempo atual,cartao-->
-            <div>
-                Porto Alegre, BR <br>quarta-feira, 2 de dez. de 2026
-            </div>
-            <div>
-                <img src="" alt=""><span id="itempo">28</span>º
+        <section id="atual"><!--tempo atual-->
+            <div><!--container,cartao-grande-->
+                <div id="local">
+                    <div id="cidade">Viamão, BR</div>
+                    <div id="data">quarta-feira, 25 de nov. de 2026</div>
+                </div>
+                <div id="informacoes">
+                    <div id="imagem"><img src="" alt=""></div>
+                    <div id="tempo"><span id="tempo_numero">28</span>º</div>
+                </div>
             </div>
         </section>
+        <section id="condicoes"><!--container,quatro condicoes-->
+            <div class="condicoes">
+                <div class="condicoes_titulo">Sensação térmica</div>
+                <div class="condicoes_valor"><p><span>W</span>º</p></div>
+            </div>
+            <div class="condicoes">
+                <div class="condicoes_titulo">Umidade</div>
+                <div class="condicoes_valor"><p><span>X</span>%</p></div>
+            </div>
+            <div class="condicoes">
+                <div class="condicoes_titulo">Vento</div>
+                <div class="condicoes_valor"><p id="condicoes_numero">Ykm/h</p></div>
+            </div>
+            <div class="condicoes">
+                <div class="condicoes_titulo">Precipitação</div>
+                <div class="condicoes_valor"><p id="condicoes_numero">Zmm</p></div>
+            </div>
+        </section><!--previsao diaria-->
+            <h2>Previsão diária</h2>
+            <div id="semana">
+                <div class="semana_dias">
+                    <p>dom.</p>
+                    <img src="" alt="">
+                    <div class="semana_maxmin"><p>A</p><p>B</p></div>
+                </div>
+                <div class="semana_dias">
+                    <p>seg.</p>
+                    <img src="" alt="">
+                    <div class="semana_maxmin"><p>C</p><p>D</p></div>
+                </div>
+                <div class="semana_dias">
+                    <p>ter.</p>
+                    <img src="" alt="">
+                    <div class="semana_maxmin"><p>E</p><p>F</p></div>
+                </div>
+                <div class="semana_dias">
+                    <p>qua.</p>
+                    <img src="" alt="">
+                    <div class="semana_maxmin"><p>G</p><p>H</p></div>
+                </div>
+                <div class="semana_dias">
+                    <p>qui.</p>
+                    <img src="" alt="">
+                    <div class="semana_maxmin"><p>I</p><p>J</p></div>
+                </div>
+                <div class="semana_dias">
+                    <p>sex.</p>
+                    <img src="" alt="">
+                    <div class="semana_maxmin"><p>K</p><p>L</p></div>
+                </div>
+                <div class="semana_dias">
+                    <p>sáb.</p>
+                    <img src="" alt="">
+                    <div class="semana_maxmin"><p>M</p><p>N</p></div>
+                </div>
+            </div>
+
         <section>
-            <div id="b1">
-                <p>Sensação térmica</p>
-                <span id="ib1">w</span>º
-            </div>
-            <div id="b2">
-                <p>Umidade</p>
-                <span id="ib2">x</span>%
-            </div>
-            <div id="b3">
-                <p>Vento</p>
-                <p id="ib3">ykm/h</p>
-            </div>
-            <div id="b4">
-                <p>Precipitação</p>
-                <p id="ib4">zmm</p>
-            </div>
+
         </section>
     </main>
 </body>
