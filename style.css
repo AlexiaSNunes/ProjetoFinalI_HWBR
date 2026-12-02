@@ -137,12 +137,12 @@ main{
   grid-area: atual;
 }
 #atual_cartao-grande{
-  display: flexbox;
+  display: flex;
   flex-direction: column;
   background: url(imagens/bg-today-small.svg) no-repeat center bottom var(--botao-buscar2);
   background-size: cover;
   border-radius: 20px;
-  padding: 15px;                  /*corrigir*/
+  padding: 50px 30px;                  /*corrigir*/
   overflow: clip;
   margin-top: 30px;
 }
@@ -152,15 +152,14 @@ main{
 #cidade{
   font-size: 28px;
   font-weight: 700;
-  padding: 10px 0px;
 }
 #data{
   font-size: 18px;
   color: var(--textos-secundários);
 }
-#informacoes{                     /*corrigir, lado a lado*/
-  display: flexbox;
-  text-align: center;
+#informacoes{                          /*corrigir, lado a lado*/
+  display: flex;
+  text-align: center
 }
 #informacoes_imagem{
   width: 120px;
@@ -171,11 +170,11 @@ main{
   font-style: italic;
   line-height: 1;
 }
-/*4 CONDIÇÕES*/                 /*corrigir, lugar errado*/
+/*4 CONDIÇÕES*/                 
 #condicao{
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  border: 1px solid white; /*remover*/
+  margin: 20px 0px;
 }
 .condicoes{
   margin: 20px;
