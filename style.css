@@ -122,7 +122,7 @@ h1{
   background-color: var(--botao-buscar2);
   cursor: pointer;/*pointer vira mão*/
 }
-/*PAINEL/CARTÃO GRANDE/DIÁRIA*/
+/*PAINEL/CARTÃO GRANDE/PREVISÃO DIÁRIA*/
 main{
   display: grid;
   gap: 30px;
@@ -140,7 +140,7 @@ main{
   background: url(imagens/bg-today-small.svg) no-repeat center bottom var(--botao-buscar2);
   background-size: cover;
   border-radius: 15px;
-  padding: 40px 25px;
+  padding: 40px 20px;
   overflow: clip;
   margin-top: 35px;
 }
@@ -170,7 +170,7 @@ main{
   line-height: 1;
   font-weight: 600;
 }
-/*4 CONDIÇÕES*//*lugar ta errado, não ei o pq*/
+/*4 CONDIÇÕES*//*ERRO, section foi parar no final da página*/
 #condicao{
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -188,6 +188,69 @@ main{
   font-size: 40px;
   font-weight: 300;/*negrito*/
 }
+/*PREVISÃO DIÁRIA*/
+#dias{
+  grid-area: diaria;
+  background-color:blueviolet;
+}
+#dias .subtitulo{
+  margin-bottom: 20px;
+}
+#semana{/*cartão de dia*/
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+  min-height: 180px;
+}
+/*criado no css*/
+.dia{
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 15px;
+  padding: 20px 10px;
+}
+.dia_texto{
+  font-size: 20px;
+}
+.dia_imagem{
+  width: 60px;
+  height: auto;
+}
+.dia_tempmax{/*maxima à esqueda*/
+  display: flexbox;
+  justify-self: stretch;/*alinha itens na horizontal*/
+  justify-content: space-between;/*espaço entre eles, igualmete distribuido*/
+  font-size: 18px;
+
+}
+.dia_tempmin{/*minima à direita*/
+  color: var(--textos-secundários);
+}
+/*PREVISÃO POR-HORA*/
+#por-hora{
+  grid-area: por-hora;
+}
+#por-hora_titulo{
+  background-color: var(--fundo-blocos);
+  border-radius: 20px;
+  padding: 25px 20px;
+  max-height: 50vh;
+  overflow-y: scroll;
+}
+#por-hora_cima{
+  display: flexbox;
+  align-items: center;
+  margin-bottom: 18px;
+}
+#por-hora_cima .subtitulo{
+  text-align: left;
+}
+#por-hora_select{
+  
+}
+
+
 
 
 
@@ -199,31 +262,3 @@ main{
 
 /*background: [color] [position] / [size] [repeat] [origin] [clip] [attachment];*/
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-#diaria{
-  grid-area: diaria;
-}
-#por-hora{
-  grid-area: por-hora;
-}
