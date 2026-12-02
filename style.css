@@ -55,6 +55,7 @@
     box-sizing: border-box;/*padding e borda não
 aumentem o tamanho das caixas*/
 }
+/*CABEÇALHO*/
 body{
     background-color: var(--fundo);
     color: white;
@@ -100,7 +101,7 @@ h1{
   width: 100%;
 }
 #txtbusca{/*lupa , campo-texto*/
-  background: var(--fundo-blocos) url(imagens/icon-search.svg) no-repeat 25px;
+  background: var(--fundo-blocos) url(imagens/icon-search.svg) no-repeat 25px center;
   padding: 15px 20px 15px 60px;/*padding-left maior, não fica emcima da lupa*/
   border-radius: 13px;
   color: var(--textos-secundários);
@@ -120,4 +121,109 @@ h1{
 #btnbusca:hover{
   background-color: var(--botao-buscar2);
   cursor: pointer;/*pointer vira mão*/
+}
+/*PAINEL/CARTÃO GRANDE/DIÁRIA*/
+main{
+  display: grid;
+  gap: 30px;
+  grid-template-areas:
+  'atual'
+  'diaria'
+  'por-hora';
+}
+#atual{
+  grid-area: atual;
+}
+#atual_cartao-grande{
+  display: flexbox;
+  flex-direction: column;
+  background: url(imagens/bg-today-small.svg) no-repeat center bottom var(--botao-buscar2);
+  background-size: cover;
+  border-radius: 15px;
+  padding: 40px 25px;
+  overflow: clip;
+  margin-top: 35px;
+}
+#local{
+  text-align: center;
+}
+#cidade{
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+#data{
+  font-size: 18px;
+  color: var(--textos-secundários);
+}
+#informacoes{/*tem algo errado!!!*/
+  display: flexbox;
+  text-align: center;
+}
+#informacoes_imagem{
+  width: 120px;
+  height: auto;
+}
+#tempo{
+  font-size: 96px;
+  font-style: italic;
+  line-height: 1;
+  font-weight: 600;
+}
+/*4 CONDIÇÕES*//*lugar ta errado, não ei o pq*/
+#condicao{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+.condicoes{
+  padding: 30px;
+}
+.condicoes_titulo{
+  font-size: 20px;
+  color:var(--textos-secundários) ;
+  margin-bottom: 25px;
+}
+.condicoes_valor{
+  font-size: 40px;
+  font-weight: 300;/*negrito*/
+}
+
+
+
+
+
+
+
+
+
+/*background: [color] [position] / [size] [repeat] [origin] [clip] [attachment];*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#diaria{
+  grid-area: diaria;
+}
+#por-hora{
+  grid-area: por-hora;
 }

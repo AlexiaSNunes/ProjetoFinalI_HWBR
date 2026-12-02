@@ -17,19 +17,19 @@
 
     <main><!--painel-->
         <section id="atual"><!--tempo atual-->
-            <div><!--container,cartao-grande-->
+            <div id="atual_cartao-grande"><!--container,cartao-grande-->
                 <div id="local">
                     <div id="cidade">Viamão, BR</div>
                     <div id="data">quarta-feira, 25 de nov. de 2026</div>
                 </div>
                 <div id="informacoes">
-                    <div id="imagem"><img src="" alt=""></div>
-                    <div id="tempo"><span id="tempo_numero">28</span>º</div>
+                    <img id="informacoes_imagem" src="imagens/icon-sunny.webp" alt="" width="300" height="300">
+                    <div id="tempo"><span id="tempo_numero">28</span>&deg;</div><!--não reconhece ° como caracter, usar icon-->
                 </div>
             </div>
         </section>
 
-        <section id="condicoes"><!--container,quatro condicoes-->
+        <section id="condicao"><!--container,quatro condicoes-->
             <div class="condicoes">
                 <div class="condicoes_titulo">Sensação térmica</div>
                 <div class="condicoes_valor"><p><span>W</span>º</p></div>
