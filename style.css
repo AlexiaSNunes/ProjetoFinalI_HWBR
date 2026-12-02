@@ -235,8 +235,8 @@ main{
   background-color: var(--fundo-blocos);
   border-radius: 20px;
   padding: 25px 20px;
-  max-height: 50vh;
-  overflow-y: scroll;
+  max-height: 70vh;
+  overflow-y: scroll;/*barra de rolagem vertical*/
 }
 #por-hora_cima{
   display: flexbox;
@@ -245,20 +245,45 @@ main{
 }
 #por-hora_cima .subtitulo{
   text-align: left;
+  font-weight: 900;
 }
 #por-hora_select{
-  
+  text-align: right;
+  background-color: var(--borda-blocos);
+  border-radius: 5px;
+  width: auto;
+  color: white;
+  padding: 5px 7px;
+  font-size: 15px;
+}
+#hora{
+  display: grid;
+
+}
+/*CRIADO*/
+.hora{
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  padding: 10px 16px 10px 12px;
+  min-width: 50px;
+  border: 10px;
+  background-color: var(--linha-horas);
+  border: 1px solid var(--borda-blocos);
+}
+.hora_temperatura{
+  justify-self: end;/*alinha individualmente no eixo horizontal*/
+  font-size: 15px;
+}
+.hora_imagem{
+  min-width: 50px;
+  height: auto;
+}
+.hora_texto{
+  font-size: 20px;
 }
 
 
 
-
-
-
-
-
-
-
-
+/*gap:criar espaçamento uniforme apenas entre os itens de layouts com Grid, Flexbox ou múltiplas colunas, sem adicionar espaço nas bordas externas do contêiner*/
 /*background: [color] [position] / [size] [repeat] [origin] [clip] [attachment];*/
 
