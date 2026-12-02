@@ -1,5 +1,5 @@
 @charset "UTF-8";/*estilo-celular, tela estreita+coluna única*/
-@font-face {/*fontes-texto do projeto*/
+@font-face {/*fontes-texto*/
   font-family:'Bricolage Grotesque';
   src: url(fontes/bricolage-grotesque-v8-latin-700.woff2) format("woff2");
   font-weight: 700;
@@ -50,7 +50,7 @@
     --botao-buscar1:rgb(68, 85, 218);
     --botao-buscar2:rgb(45, 28, 156);
 }
-*{/*seletor universal*/
+*{/*estilo geral*/
     margin: 0;
     box-sizing: border-box;/*padding e borda não
 aumentem o tamanho das caixas*/
@@ -86,13 +86,14 @@ header, main{
 header{
   display: grid;
   justify-items: center;
+  padding: 5px 0px;
 }
 h1{
   font-family: 'Bricolage Grotesque';
   font-size: 52px;
   text-align: center;
   max-width: 100%;
-  margin: 48px 0px;
+  margin: 40px 0px;
 }
 #busca{
   display: grid;
@@ -122,7 +123,7 @@ h1{
   background-color: var(--botao-buscar2);
   cursor: pointer;/*pointer vira mão*/
 }
-/*PAINEL/CARTÃO GRANDE/PREVISÃO DIÁRIA*/
+/*DIVISÃO*/
 main{
   display: grid;
   gap: 30px;
@@ -131,6 +132,7 @@ main{
   'diaria'
   'por-hora';
 }
+/*TEMPO ATUAL*/
 #atual{
   grid-area: atual;
 }
@@ -139,24 +141,24 @@ main{
   flex-direction: column;
   background: url(imagens/bg-today-small.svg) no-repeat center bottom var(--botao-buscar2);
   background-size: cover;
-  border-radius: 15px;
-  padding: 40px 20px;
+  border-radius: 20px;
+  padding: 15px;                  /*corrigir*/
   overflow: clip;
-  margin-top: 35px;
+  margin-top: 30px;
 }
 #local{
   text-align: center;
 }
 #cidade{
-  font-size: 30px;
+  font-size: 28px;
   font-weight: 700;
-  margin-bottom: 10px;
+  padding: 10px 0px;
 }
 #data{
   font-size: 18px;
   color: var(--textos-secundários);
 }
-#informacoes{/*tem algo errado!!!*/
+#informacoes{                     /*corrigir, lado a lado*/
   display: flexbox;
   text-align: center;
 }
@@ -168,26 +170,30 @@ main{
   font-size: 96px;
   font-style: italic;
   line-height: 1;
-  font-weight: 600;
 }
-/*4 CONDIÇÕES*//*ERRO, section foi parar no final da página*/
+/*4 CONDIÇÕES*/                 /*corrigir, lugar errado*/
 #condicao{
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
+  border: 1px solid white; /*remover*/
 }
 .condicoes{
-  padding: 30px;
+  margin: 20px;
+  gap: 10px;
 }
 .condicoes_titulo{
   font-size: 20px;
-  color:var(--textos-secundários) ;
-  margin-bottom: 25px;
+  color:var(--textos-secundários);
+  padding-bottom: 15px;
 }
 .condicoes_valor{
   font-size: 40px;
   font-weight: 300;/*negrito*/
 }
+
+
+
+
 /*PREVISÃO DIÁRIA*/
 #dias{
   grid-area: diaria;
