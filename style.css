@@ -1,1 +1,84 @@
-@charset "UTF-8";
+@charset "UTF-8";/*estilo-celular, tela estreita+coluna única*/
+@font-face {/*fontes-texto do projeto*/
+  font-family:'Bricolage Grotesque';
+  src: url(fontes/bricolage-grotesque-v8-latin-700.woff2) format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;/*exibe o txt usando uma fonte alternativa enquanto a original carrega*/
+}
+@font-face {
+  font-family:'DM Sans';
+  src: url(fontes/dm-sans-v16-latin-300.woff2) format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family:'DM Sans';
+  src: url(fontes/dm-sans-v16-latin-500.woff2) format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family:'DM Sans';
+  src: url(fontes/dm-sans-v16-latin-600.woff2) format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family:'DM Sans';
+  src: url(fontes/dm-sans-v16-latin-600italic.woff2) format("woff2");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family:'DM Sans';
+  src: url(fontes/dm-sans-v16-latin-700.woff2) format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+:root{
+    --fundo:rgb(3, 1, 45);
+    --fundo-blocos:rgb(39, 37, 65);
+    --borda-blocos:rgb(61, 59, 94);
+    --linha-horas:rgb(49, 47, 75);
+    --textos-secundários:rgb(213, 212, 217);
+    --botao-buscar1:rgb(68, 85, 218);
+    --botao-buscar2:rgb(45, 28, 156);
+}
+*{/*seletor universal*/
+    margin: 0;
+    box-sizing: border-box;/*padding e borda não
+aumentem o tamanho das caixas*/
+}
+body{
+    background-color: var(--fundo);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    padding-bottom: 70px;
+}
+input,button,select{
+    font-family: inherit;/*faz com que herde a fonte da página, ao invés da fonte padrão do sistema*/
+    width: 100%;
+    border: none;
+}
+img{
+    max-width: 100%;
+}
+.bloco{
+    background-color: var(--fundo-blocos);
+    border: 1px solid var(--borda-blocos);
+    border-radius: 10px;
+}
+.titulo-secao{
+    font-size: 10px;
+}
+header, main{
+    width:calc(100% - 25px);
+    margin: 0 auto;
+}
