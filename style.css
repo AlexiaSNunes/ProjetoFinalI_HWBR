@@ -129,7 +129,7 @@ h1{
   cursor: pointer;/*vira mão*/
 }
 /*PAINEL*/
-main{
+#painel{
   display: grid;
   gap: 30px;
   grid-template-areas:
@@ -269,7 +269,7 @@ main{
   padding: 5px 7px;
   font-size: 15px;
 }
-#hora{
+#horas{
   display: grid;
   gap: 15px;
 }
@@ -295,8 +295,9 @@ main{
   font-size: 20px;
   text-align: right;
 }
+
 @media (min-widht: 700px){/*ESTILO_TABLET*/
-  header,main{
+  header, main{
     width: min(calc(100% - 50px), 1216px);
   }
   #busca{
@@ -307,13 +308,14 @@ main{
     justify-content: space-between;
     align-items: center;
     background-image: url(assets/imagens/bg-today-large.svg);
-    padding: 80px 0px;
+    padding-top: 80px;
+    padding-bottom: 80px;
   }
   #condicoes{
-    grid-template-columns: repeat(4,1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
   #dias{
-    grid-template-columns: repeat(7,1fr);
+    grid-template-columns: repeat(7, 1fr);
   }
   #por-hora_select{
     font-size: 20px;
@@ -323,7 +325,7 @@ main{
   h1{
     max-width: none;
   }
-  main{
+  #painel{
     grid-template-columns: repeat(3,1fr);
     grid-template-areas:
     'atual atual por-hora'
