@@ -1,4 +1,4 @@
-@charset "UTF-8";/*estilo-celular, tela estreita - 1 coluna*/
+@charset "UTF-8";/*ESTILO_CELULAR*/
 /*FONTES-TEXTO*/
 @font-face {
   font-family:'Bricolage Grotesque';
@@ -241,7 +241,7 @@ main{
 /*PREVISÃO POR-HORA*/
 #por-hora{
   grid-area: por-hora;
-  position:relative;
+  position: relative;
 }
 #por-hora_bloco{
   background-color: var(--fundo-blocos);
@@ -295,6 +295,47 @@ main{
 .hora_texto{
   font-size: 20px;
   text-align: right;
+}
+@media (min-widht: 700px){/*ESTILO_TABLET*/
+  header,main{
+    width: min(calc (100% - 50px), 1216px);
+  }
+  #busca{
+    grid-template-columns: 1fr auto;
+  }
+  #atual_cartao-grande{
+    flex-direction: row;/*vira linha*/
+    justify-content: space-between;
+    align-items: center;
+    background-image: url(assets/imagens/bg-today-large.svg);
+    padding: 80px 0px;
+  }
+  #condicoes{
+    grid-template-columns: repeat(4,1fr);
+  }
+  #dias{
+    grid-template-columns: repeat(7,1fr);
+  }
+  #por-hora_select{
+    font-size: 20px;
+  }
+}
+@media(min-widht:1000px){/*ESTILO_COMPUTADOR*/
+  h1{
+    max-width: none;
+  }
+  main{
+    grid-template-columns: repeat(3,1fr);
+    grid-template-areas:
+    'atual atual por-hora'
+    'diaria diaria por-hora';
+    /*gap x y*/
+  }
+  #por-hora_bloco{
+    position: absolute;
+    height: 100%;
+    max-height: none;
+  }
 }
 /*gap:criar espaçamento uniforme apenas entre os itens de layouts com Grid, Flexbox ou múltiplas colunas, sem adicionar espaço nas bordas externas do contêiner*/
 /*background: [color] [position] / [size] [repeat] [origin] [clip] [attachment];*/
