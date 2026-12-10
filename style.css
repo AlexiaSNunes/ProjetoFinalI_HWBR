@@ -320,7 +320,7 @@ main{
     font-size: 20px;
   }
 }
-@media(min-widht:1000px){/*ESTILO_COMPUTADOR*/
+@media(min-widht: 1000px){/*ESTILO_COMPUTADOR*/
   h1{
     max-width: none;
   }
