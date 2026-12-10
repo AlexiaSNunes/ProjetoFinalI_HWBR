@@ -1,61 +1,62 @@
-@charset "UTF-8";/*estilo-celular, tela estreita+coluna única*/
-@font-face {/*fontes-texto*/
+@charset "UTF-8";/*estilo-celular, tela estreita - 1 coluna*/
+/*FONTES-TEXTO*/
+@font-face {
   font-family:'Bricolage Grotesque';
-  src: url(fontes/bricolage-grotesque-v8-latin-700.woff2) format("woff2");
+  src: url(assets/fontes/bricolage-grotesque-v8-latin-700.woff2) format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;/*exibe o txt usando uma fonte alternativa enquanto a original carrega*/
 }
 @font-face {
   font-family:'DM Sans';
-  src: url(fontes/dm-sans-v16-latin-300.woff2) format("woff2");
+  src: url(assets/fontes/dm-sans-v16-latin-300.woff2) format("woff2");
   font-weight: 300;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family:'DM Sans';
-  src: url(fontes/dm-sans-v16-latin-500.woff2) format("woff2");
+  src: url(assets/fontes/dm-sans-v16-latin-500.woff2) format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family:'DM Sans';
-  src: url(fontes/dm-sans-v16-latin-600.woff2) format("woff2");
+  src: url(assets/fontes/dm-sans-v16-latin-600.woff2) format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family:'DM Sans';
-  src: url(fontes/dm-sans-v16-latin-600italic.woff2) format("woff2");
+  src: url(assets/fontes/dm-sans-v16-latin-600italic.woff2) format("woff2");
   font-weight: 600;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family:'DM Sans';
-  src: url(fontes/dm-sans-v16-latin-700.woff2) format("woff2");
+  src: url(assets/fontes/dm-sans-v16-latin-700.woff2) format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 :root{
     --fundo:rgb(3, 1, 45);
-    --fundo-blocos:rgb(39, 37, 65);
+    --fundo-blocos:rgb(39, 37, 65);/*Blocos, campo de busca, caixa previsão por-hora*/
+    --linha-horas:rgb(49, 47, 75);/*Linhas de cada hora, select*/
     --borda-blocos:rgb(61, 59, 94);
-    --linha-horas:rgb(49, 47, 75);
-    --textos-secundários:rgb(213, 212, 217);
+    --textos-secundários:rgb(213, 212, 217);/*Textos secundário (data, títulos dos blocos, temperatura mínima)*/
     --botao-buscar1:rgb(68, 85, 218);
     --botao-buscar2:rgb(45, 28, 156);
 }
-*{/*estilo geral*/
+/*ESTILOS GERAIS*/
+*{
     margin: 0;
     box-sizing: border-box;/*padding e borda não
 aumentem o tamanho das caixas*/
 }
-/*CABEÇALHO*/
 body{
     background-color: var(--fundo);
     color: white;
@@ -71,18 +72,20 @@ input,button,select{
 img{
     max-width: 100%;
 }
+/*REUTILIZÁVEIS*/
 .bloco{
     background-color: var(--fundo-blocos);
     border: 1px solid var(--borda-blocos);
     border-radius: 10px;
 }
-.titulo-secao{
+.titulos-secao{
     font-size: 10px;
 }
 header, main{
     width:calc(100% - 25px);
     margin: 0 auto;
 }
+/*CABEÇALHO*/
 header{
   display: grid;
   justify-items: center;
@@ -101,8 +104,8 @@ h1{
   max-width: 656px;
   width: 100%;
 }
-#txtbusca{/*lupa , campo-texto*/
-  background: var(--fundo-blocos) url(imagens/icon-search.svg) no-repeat 25px center;
+#txtbusca{/*campo-texto, lupa*/
+  background: var(--fundo-blocos) url(assets/imagens/icon-search.svg) no-repeat 25px center;
   padding: 15px 20px 15px 60px;/*padding-left maior, não fica emcima da lupa*/
   border-radius: 13px;
   color: var(--textos-secundários);
@@ -121,9 +124,9 @@ h1{
 }
 #btnbusca:hover{
   background-color: var(--botao-buscar2);
-  cursor: pointer;/*pointer vira mão*/
+  cursor: pointer;/*vira mão*/
 }
-/*DIVISÃO*/
+/*PAINEL*/
 main{
   display: grid;
   gap: 30px;
@@ -136,13 +139,14 @@ main{
 #atual{
   grid-area: atual;
 }
+/*CARTAO-GRANDE*/
 #atual_cartao-grande{
   display: flex;
   flex-direction: column;
-  background: url(imagens/bg-today-small.svg) no-repeat center bottom var(--botao-buscar2);
+  background: url(assets/imagens/bg-today-small.svg) no-repeat center bottom var(--botao-buscar2);
   background-size: cover;
   border-radius: 20px;
-  padding: 50px 30px;                  /*corrigir*/
+  padding: 53px 50px;                  /*corrigir*/
   overflow: clip;
   margin-top: 30px;
 }
@@ -169,32 +173,28 @@ main{
   font-size: 96px;
   font-style: italic;
   line-height: 1;
-}
-/*4 CONDIÇÕES*/                 
-#condicao{
+}                
+#condicoes{
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   margin: 20px 0px;
 }
-.condicoes{
+.condicao{
   margin: 20px;
   gap: 10px;
 }
-.condicoes_titulo{
+.condicao_titulo{
   font-size: 20px;
   color:var(--textos-secundários);
   padding-bottom: 15px;
 }
-.condicoes_valor{
+.condicao_valor{
   font-size: 40px;
   font-weight: 300;/*negrito*/
 }
-
-
-
-
+/*PAREI AQUI*/
 /*PREVISÃO DIÁRIA*/
-#dias{
+#diaria{
   grid-area: diaria;
   background-color:blueviolet;
 }
@@ -286,9 +286,6 @@ main{
 .hora_texto{
   font-size: 20px;
 }
-
-
-
 /*gap:criar espaçamento uniforme apenas entre os itens de layouts com Grid, Flexbox ou múltiplas colunas, sem adicionar espaço nas bordas externas do contêiner*/
 /*background: [color] [position] / [size] [repeat] [origin] [clip] [attachment];*/
 
