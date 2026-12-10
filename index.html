@@ -4,9 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Previsão do Tempo</title>
-    <link rel="icon" type="image/png" href="imagens/favicon-32x32.png">
+    <link rel="icon" type="image/png" href="assets/imagens/favicon-32x32.png"><!--favicon-->
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <header><!--cabecalho-->
         <h1>Como está o céu hoje?</h1>
@@ -15,60 +16,71 @@
             <button id="btnbusca">Buscar</button>
         </div>
     </header>
-    <main>
+    <main><!--painel-->
         <section id="atual"><!--tempo atual-->
-            <div id="atual_cartao-grande"><!--container,cartao-grande-->
-                <div id="local">
+            <div id="atual_cartao-grande"><!--cartao-grande-->
+                <div id="local"><!--container1-->
                     <div id="cidade">Viamão, BR</div>
                     <div id="data">quarta-feira, 25 de nov. de 2026</div>
                 </div>
-                <div id="informacoes">
-                    <img id="informacoes_imagem" src="imagens/icon-sunny.webp" alt="" width="300" height="300">
-                    <div id="tempo"><span id="tempo_numero">28</span>&deg;</div><!--não reconhece ° como caracter, usar icon-->
+                <div id="informacoes"><!--container2-->
+                    <img id="informacoes_imagem" src="assets/imagens/icon-sunny.webp" alt="" width="300" height="300">
+                    <div id="tempo"><span id="tempo_numero">28</span>&deg;</div>
                 </div>
             </div>
-            <section id="condicao"><!--container,quatro condicoes-->
-                <div class="condicoes">
-                    <p class="condicoes_titulo">Sensação térmica</p>
-                    <p class="condicoes_valor"><span id="isensasao">W</span>&deg;</p>
+            <div id="condicoes"><!--quatro condicoes-->
+                <div class="condicao">
+                    <p class="condicao_titulo">Sensação térmica</p>
+                    <p class="condicao_valor"><span id="isensasao">W</span>&deg;</p>
                 </div>
-                <div class="condicoes">
-                    <p class="condicoes_titulo">Umidade</p>
-                    <p class="condicoes_valor"><span id="iumidade">X</span>%</p>
+                <div class="condicao">
+                    <p class="condicao_titulo">Umidade</p>
+                    <p class="condicao_valor"><span id="iumidade">X</span>%</p>               
                 </div>
-                <div class="condicoes">
-                    <p class="condicoes_titulo">Vento</p>
-                    <p class="condicoes_valor" id="ivento">Ykm/h</p>
+                <div class="condicao">
+                    <p class="condicao_titulo">Vento</p>
+                    <p class="condicao_valor" id="ivento">Ykm/h</p>
                 </div>
-                <div class="condicoes">
-                    <p class="condicoes_titulo">Precipitação</p>
-                    <p class="condicoes_valor" id="iprecipitacao">Zmm</p>
+                <div class="condicao">
+                    <p class="condicao_titulo">Precipitação</p>
+                    <p class="condicao_valor" id="iprecipitacao">Zmm</p>
                 </div>
-            </section>
+            </div>
         </section>
-        
-        <section id="dias"><!--previsao diaria-->
+        <section id="diaria"><!--previsao diaria-->
             <h2 class="subtitulo">Previsão diária</h2>
-            <div id="semana">
-                <p>dom.</p>
-                <img src="" alt="">
-                <div class="semana_maxmin"><p>A<br>B</p></div>
+            <div id="dias"><!--dias-->
+                <div class="dias_semana">
+                    <p>dom.</p>
+                    <img src="" alt="">
+                    <div class="dias_maxmin"><p>A <br> B</p></div>
+                </div>
+                <div class="dias_semana">
+                    <p>seg.</p>
+                    <img src="" alt="">
+                    <div class="dias_maxmin"><p>C <br> D</p></div>
+                </div> 
             </div>
         </section>
         <section id="por-hora"><!--previsao por-hora-->
-            <div id="por-hora_titulo">
-                <div id="por-hora_cima">
-                    <h2 class="subtitulo">Previsão por hora</h2>
-                    <select id="por-hora_select">
-                        <option value="domingo">domingo</option>
-                        <option value="segunda">segunda-feira</option>
-                        <option value="terca">terça-feira</option>
-                    </select>
+            <div>
+                <h2 class="subtitulo">Previsão por hora</h2>
+                <select id="por-hora_select">
+                    <option value="domingo">domingo</option>
+                    <option value="segunda">segunda-feira</option>
+                </select>
+                <div id="horas"><!--horas-->
+                    <div>
+                        <img src="" alt="">
+                        <p>00:00</p>
+                        <p><span>W</span>º</p></div>
+                    </div>
+                    <div>
+                        <img src="" alt="">
+                        <p>01:00</p>
+                        <p><span>W</span>º</p></div>
+                    </div>
                 </div>
-            </div>
-            <div id="horas"><!--container para as horas-->
-                <p>00:00</p>
-                <div id="horas_temperatura"><p><span>W</span>º</p></div>
             </div>
         </section>
     </main>
