@@ -63,6 +63,7 @@ body{
     font-family: 'DM Sans', sans-serif;
     font-weight: 400;
     padding-bottom: 70px;
+    /*line-height*/
 }
 input,button,select{
     font-family: inherit;/*faz com que herde a fonte da página, ao invés da fonte padrão do sistema*/
@@ -79,7 +80,7 @@ img{
     border-radius: 10px;
 }
 .titulos-secao{
-    font-size: 10px;
+    font-size: 15px;
 }
 header, main{
     width:calc(100% - 25px);
@@ -90,6 +91,7 @@ header{
   display: grid;
   justify-items: center;
   padding: 5px 0px;
+  /*margin-bottom*/
 }
 h1{
   font-family: 'Bricolage Grotesque';
@@ -149,6 +151,7 @@ main{
   padding: 53px 50px;                  /*corrigir*/
   overflow: clip;
   margin-top: 30px;
+  /*gap margin-bottom*/
 }
 #local{
   text-align: center;
@@ -156,6 +159,7 @@ main{
 #cidade{
   font-size: 28px;
   font-weight: 700;
+  /*margin-bottom*/
 }
 #data{
   font-size: 18px;
@@ -163,7 +167,8 @@ main{
 }
 #informacoes{                          /*corrigir, lado a lado*/
   display: flex;
-  text-align: center
+  text-align: center;
+  /*gap*/
 }
 #informacoes_imagem{
   width: 120px;
@@ -173,88 +178,91 @@ main{
   font-size: 96px;
   font-style: italic;
   line-height: 1;
+  /*font-weight letter-spacing*/
 }                
 #condicoes{
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   margin: 20px 0px;
+  /*gap*/
 }
 .condicao{
   margin: 20px;
   gap: 10px;
+  /*só padding*/
 }
 .condicao_titulo{
   font-size: 20px;
   color:var(--textos-secundários);
   padding-bottom: 15px;
+  /*margin-botton ao invés de padding*/
 }
 .condicao_valor{
   font-size: 40px;
   font-weight: 300;/*negrito*/
 }
-/*PAREI AQUI*/
 /*PREVISÃO DIÁRIA*/
 #diaria{
   grid-area: diaria;
-  background-color:blueviolet;
+  background-color:blueviolet;        /*apagar depois*/
 }
-#dias .subtitulo{
-  margin-bottom: 20px;
-}
-#semana{/*cartão de dia*/
+#dias{/*dias*/
   display: grid;
   grid-template-columns: repeat(3,1fr);
   gap: 15px;
   min-height: 180px;
 }
-/*criado no css*/
-.dia{
+.dias_semana{
   display: grid;
   justify-items: center;
   text-align: center;
   gap: 15px;
   padding: 20px 10px;
 }
-.dia_texto{
-  font-size: 20px;
+#diaria .subtitulo{
+  margin-bottom: 20px;
 }
-.dia_imagem{
+.dias_imagem{
   width: 60px;
   height: auto;
 }
-.dia_tempmax{/*maxima à esqueda*/
-  display: flexbox;
+.dias_texto{
+  font-size: 20px;
+}
+.dias_tempmax{/*maxima à esqueda*/
+  display: flex;
   justify-self: stretch;/*alinha itens na horizontal*/
   justify-content: space-between;/*espaço entre eles, igualmete distribuido*/
   font-size: 18px;
-
 }
-.dia_tempmin{/*minima à direita*/
+.dias_tempmin{/*minima à direita*/
   color: var(--textos-secundários);
 }
 /*PREVISÃO POR-HORA*/
 #por-hora{
   grid-area: por-hora;
+  position:relative;
 }
-#por-hora_titulo{
+#por-hora_bloco{
   background-color: var(--fundo-blocos);
   border-radius: 20px;
   padding: 25px 20px;
   max-height: 70vh;
   overflow-y: scroll;/*barra de rolagem vertical*/
 }
-#por-hora_cima{
-  display: flexbox;
+#por-hora_topo{
+  display: flex;
   align-items: center;
   margin-bottom: 18px;
+  justify-content: space-between; 
+  /*gap*/
 }
-#por-hora_cima .subtitulo{
-  text-align: left;
+#por-hora_topo .subtitulo{
   font-weight: 900;
 }
 #por-hora_select{
   text-align: right;
-  background-color: var(--borda-blocos);
+  background-color: var(--linha-horas);
   border-radius: 5px;
   width: auto;
   color: white;
@@ -263,29 +271,30 @@ main{
 }
 #hora{
   display: grid;
-
+  gap: 15px;
 }
-/*CRIADO*/
 .hora{
   display: grid;
   grid-template-columns: auto auto 1fr;
   padding: 10px 16px 10px 12px;
-  min-width: 50px;
+  min-height: 50px;
   border: 10px;
   background-color: var(--linha-horas);
   border: 1px solid var(--borda-blocos);
+  border-radius: 10px;
+  /*align-itens gap*/
 }
 .hora_temperatura{
   justify-self: end;/*alinha individualmente no eixo horizontal*/
   font-size: 15px;
 }
 .hora_imagem{
-  min-width: 50px;
+  width: 50px;
   height: auto;
 }
 .hora_texto{
   font-size: 20px;
+  text-align: right;
 }
 /*gap:criar espaçamento uniforme apenas entre os itens de layouts com Grid, Flexbox ou múltiplas colunas, sem adicionar espaço nas bordas externas do contêiner*/
 /*background: [color] [position] / [size] [repeat] [origin] [clip] [attachment];*/
-
