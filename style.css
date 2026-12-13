@@ -63,10 +63,10 @@ body{
     font-family: 'DM Sans', sans-serif;
     font-weight: 400;
     padding-bottom: 70px;
-    /*line-height*/
+    line-height: 1.4;
 }
 input,button,select{
-    font-family: inherit;/*faz com que herde a fonte da página, ao invés da fonte padrão do sistema*/
+    font-family: inherit;/*herda fonte da página, ao invés da do sistema*/
     width: 100%;
     border: none;
 }
@@ -83,7 +83,7 @@ img{
     font-size: 15px;
 }
 header, main{
-    width:calc(100% - 25px);
+    width: calc(100% - 30px);
     margin: 0 auto;
 }
 /*CABEÇALHO*/
@@ -91,13 +91,13 @@ header{
   display: grid;
   justify-items: center;
   padding: 5px 0px;
-  /*margin-bottom*/
+  margin-bottom: 30px;
 }
 h1{
   font-family: 'Bricolage Grotesque';
   font-size: 52px;
   text-align: center;
-  max-width: 100%;
+  max-width: 500px;
   margin: 40px 0px;
 }
 #busca{
@@ -131,7 +131,7 @@ h1{
 /*PAINEL*/
 #painel{
   display: grid;
-  gap: 30px;
+  gap: 32px;
   grid-template-areas:
   'atual'
   'diaria'
@@ -151,7 +151,8 @@ h1{
   padding: 53px 50px;                  /*corrigir*/
   overflow: clip;
   margin-top: 30px;
-  /*gap margin-bottom*/
+  gap: 15px;
+  margin-bottom: 20px;
 }
 #local{
   text-align: center;
@@ -159,16 +160,16 @@ h1{
 #cidade{
   font-size: 28px;
   font-weight: 700;
-  /*margin-bottom*/
+  margin-bottom: 10px;
 }
 #data{
   font-size: 18px;
   color: var(--textos-secundários);
 }
-#informacoes{                          /*corrigir, lado a lado*/
+#informacoes{    
   display: flex;
   text-align: center;
-  /*gap*/
+  gap: 20px;
 }
 #informacoes_imagem{
   width: 120px;
@@ -178,24 +179,22 @@ h1{
   font-size: 96px;
   font-style: italic;
   line-height: 1;
-  /*font-weight letter-spacing*/
+  font-weight: 500;
+  /*letter-spacing*/
 }                
 #condicoes{
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   margin: 20px 0px;
-  /*gap*/
+  gap: 15px;
 }
 .condicao{
-  margin: 20px;
-  gap: 10px;
-  /*só padding*/
+  padding: 20px;
 }
 .condicao_titulo{
   font-size: 20px;
   color:var(--textos-secundários);
-  padding-bottom: 15px;
-  /*margin-botton ao invés de padding*/
+  margin-bottom: 20px;
 }
 .condicao_valor{
   font-size: 40px;
@@ -254,19 +253,18 @@ h1{
   display: flex;
   align-items: center;
   margin-bottom: 18px;
-  justify-content: space-between; 
-  /*gap*/
+  justify-content: space-between;
+  gap: 50px;
 }
 #por-hora_topo .subtitulo{
-  font-weight: 900;
+  font-weight: 700;
 }
 #por-hora_select{
-  text-align: right;
   background-color: var(--linha-horas);
   border-radius: 5px;
   width: auto;
   color: white;
-  padding: 5px 7px;
+  padding: 8px 17px;
   font-size: 15px;
 }
 #horas{
@@ -281,7 +279,8 @@ h1{
   background-color: var(--linha-horas);
   border: 1px solid var(--borda-blocos);
   border-radius: 10px;
-  /*align-itens gap*/
+  align-items: center;
+  gap: 10px;
 }
 .hora_temperatura{
   justify-self: end;/*alinha individualmente no eixo horizontal*/
@@ -295,10 +294,9 @@ h1{
   font-size: 20px;
   text-align: right;
 }
-
-@media (min-widht: 700px){/*ESTILO_TABLET*/
+@media (min-width: 700px){/*ESTILO_TABLET*/
   header, main{
-    width: min(calc(100% - 50px), 1216px);
+    width: min(calc(100% - 45px), 1216px);
   }
   #busca{
     grid-template-columns: 1fr auto;
@@ -321,7 +319,7 @@ h1{
     font-size: 20px;
   }
 }
-@media(min-widht: 1000px){/*ESTILO_COMPUTADOR*/
+@media(min-width: 1000px){/*ESTILO_COMPUTADOR*/
   h1{
     max-width: none;
   }
@@ -330,7 +328,7 @@ h1{
     grid-template-areas:
     'atual atual por-hora'
     'diaria diaria por-hora';
-    /*gap x y*/
+    gap: 40px 30px;
   }
   #por-hora_bloco{
     position: absolute;
