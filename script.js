@@ -162,6 +162,11 @@ function mostrarPrevisaoDiaria(){
         dias.appendChild(dia)
     }
 }
+//PREVISÃO POR-HORA
+function mostrarPrevisaoPorHora(){
+    
+
+}
 
 
 
