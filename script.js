@@ -37,9 +37,9 @@ let descricoes={
 //1 - Coloca no select os nomes dos próximos 7 dias, começando por hoje
 function preencherDias(){ //NÃO CARREGA
     let dataHoje= new Date() //data com dia de hoje
-    for(let x=0; x<7; x++){ //laço que repete 7 vezes
+    for(let i=0; i<7; i++){ //laço que repete 7 vezes
         let opcao= document.createElement('option')
-        opcao.value= x
+        opcao.value= i
         opcao.innerText= new Intl.DateTimeFormat('pt-BR', {weekday: 'long'}).format(dataHoje)
         dataSelect.appendChild(opcao)
         //avança um dia: getDate-pega o dia, setDate-muda o dia
@@ -130,8 +130,8 @@ function mostrarPrevisaoDiaria(){
     let diaria= dadosTempo.daily
     dias.innerHTML= ''//limpa container
 
-    for(let x=0; x<7; x++){
-        let nomeDias= new Intl.DateTimeFormat('pt-BR',{weekday:'short'}).format(new Date(diaria.time[x]))
+    for(let i=0; i<7; i++){
+        let nomeDias= new Intl.DateTimeFormat('pt-BR',{weekday:'short'}).format(new Date(diaria.time[i]))
 
         let dia= document.createElement('div')
         dia.classList.add('bloco','dia')
@@ -140,17 +140,17 @@ function mostrarPrevisaoDiaria(){
         nomeDia.classList.add('dia-nome')
         nomeDia.innerText= nomeDia
 
-        let iconeDia= criarIcone(diaria.weather_code[x],'dia-icone')
+        let iconeDia= criarIcone(diaria.weather_code[i],'dia-icone')
 
         let tempsDia= document.createElement('div')
         tempsDia.classList.add('dia-temps')
 
         let max= document.createElement('p')
-        max.innerText= Math.round(diaria.temperature_2m_max[x])+'°'
+        max.innerText= Math.round(diaria.temperature_2m_max[i])+'°'
 
         let min= document.createElement('p')
         min.classList.add('dia-min')
-        min.innerText= Math.round(diaria.temperature_2m_min[x])+'°'
+        min.innerText= Math.round(diaria.temperature_2m_min[i])+'°'
 
         temps.appendChild(max)
         temps.appendChild(min)
