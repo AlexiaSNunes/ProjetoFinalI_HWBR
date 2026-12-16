@@ -41,7 +41,7 @@ function preencherDias(){ //NÃO CARREGA
         let opcao= document.createElement('option')
         opcao.value= i
         opcao.innerText= new Intl.DateTimeFormat('pt-BR', {weekday: 'long'}).format(dataHoje)
-        dataSelect.appendChild(opcao)
+        select.appendChild(opcao)
         //avança um dia: getDate-pega o dia, setDate-muda o dia
         dataHoje.setDate(dataHoje.getDate()+1) 
     }
@@ -74,17 +74,17 @@ function mostrarLocal(local){
         weekday:'long', day:'numeric', month:'short', year:'numeric'
     }).format(new Date())
     cidade.innerText= `${nomeCidade}, ${nomePais}`
-    data.innerHTML= hoje
+    data.innerText= hoje
 }
 //4 - Pede ao Open-Meteo o tempo atual e as previsões para as coord.
 async function buscarTempo(lat,lon){
     let link= 'https://api.open-meteo.com/v1/forecast'
     +`?latitude=${lat}&longitude=${lon}`
     +'&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,precipitation,wind_speed_10m'
-    +'&hourly=temperature_2m e weather_code'
+    +'&hourly=temperature_2m,weather_code'
     +'&daily=weather_code,temperature_2m_max,temperature_2m_min'
     +'&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm'
-    +'&timezone=auto'//isso fica?
+    +'&timezone=auto'                                 //isso fica?
     try{
         //1.pede para a API Open-Meteo
         let pedir= await fetch(link)
@@ -119,7 +119,7 @@ function criarIcone(codigo,classe){
 
     let img= document.createElement('img')
     img.classList.add(classe)
-    img.src= `assets/imagens/icon${nomeIcones}.webp`
+    img.src= `assets/imagens/icon-${nomeIcones}.webp`
     img.alt= descricoes[nomeIcones]
     img.width= 320
     img.height= 320
@@ -131,32 +131,33 @@ function mostrarPrevisaoDiaria(){
     dias.innerHTML= ''//limpa container
 
     for(let i=0; i<7; i++){
-        let nomeDias= new Intl.DateTimeFormat('pt-BR',{weekday:'short'}).format(new Date(diaria.time[i]))
+        let nomeDia= new Intl.DateTimeFormat('pt-BR',{weekday:'short'}).format(new Date(diaria.time[i]))
 
         let dia= document.createElement('div')
-        dia.classList.add('bloco','dia')
+        dia.classList.add('bloco','dias_semana')//dia trocado por dias_semana 
 
-        let nomeDia= document.createElement('p')
-        nomeDia.classList.add('dia-nome')
-        nomeDia.innerText= nomeDia
+        let nome= document.createElement('p')
+        nome.classList.add('dias_texto')
+        nome.innerText= nomeDia
 
-        let iconeDia= criarIcone(diaria.weather_code[i],'dia-icone')
+        let icone= criarIcone(diaria.weather_code[i],'dias_imagem')
 
-        let tempsDia= document.createElement('div')
-        tempsDia.classList.add('dia-temps')
+        let temps= document.createElement('div')
+        temps.classList.add('dias_tempmax')
 
         let max= document.createElement('p')
-        max.innerText= Math.round(diaria.temperature_2m_max[i])+'°'
+        max.innerText= Math.round(diaria.temperature_2m_max[i])+ '°'
 
         let min= document.createElement('p')
-        min.classList.add('dia-min')
-        min.innerText= Math.round(diaria.temperature_2m_min[i])+'°'
+        min.classList.add('dias_tempmin')
+        min.innerText= Math.round(diaria.temperature_2m_min[i])+ '°'
 
         temps.appendChild(max)
         temps.appendChild(min)
-        dia.appendChild(nomeDia)
-        dia.appendChild(iconeDia)
-        dia.appendChild(tempsDia)
+
+        dia.appendChild(nome)
+        dia.appendChild(icone)
+        dia.appendChild(temps)
         dias.appendChild(dia)
     }
 }
@@ -171,19 +172,19 @@ function mostrarPrevisaoPorHora(){
         let hora= document.createElement('div')
         hora.classList.add('hora')
 
-        let iconeHora= criarIcone(porHora.weather_code[h],'hora-icone')
+        let icone= criarIcone(porHora.weather_code[h],'hora_imagem')
 
-        let textoHora= document.createElement('p')
-        textoHora.classList.add('hora-texto')
-        textoHora.innerText= new Date(porHora.time[h].toLocaleString('pt-BR', {hour:'2-digit', minute:'2-digit'}))
+        let texto= document.createElement('p')
+        texto.classList.add('hora-texto')
+        texto.innerText= new Date(porHora.time[h]).toLocaleString('pt-BR', {hour:'2-digit', minute:'2-digit'})
 
-        let tempHora= document.createElement('p')
-        tempHora.classList.add('hora-temp')
-        tempHora.innerText= Math.round(porHora.temperature_2m[h])+'°'
+        let temp= document.createElement('p')
+        temp.classList.add('hora_temperatura')
+        temp.innerText= Math.round(porHora.temperature_2m[h])+ '°'
 
-        hora.appendChild(iconeHora)
-        hora.appendChild(textoHora)
-        hora.appendChild(tempHora)
+        hora.appendChild(icone)
+        hora.appendChild(texto)
+        hora.appendChild(temp)
         horas.appendChild(hora)
     }
 }
