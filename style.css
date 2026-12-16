@@ -200,7 +200,6 @@ h1{
 /*PREVISÃO DIÁRIA*/
 #diaria{
   grid-area: diaria;
-  background-color: blue;
 }
 #dias{/*dias*/
   display: grid;
